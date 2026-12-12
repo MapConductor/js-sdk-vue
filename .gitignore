@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Production
+/build
+/dist
+
+# Misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# TypeScript
+*.tsbuildinfo
+
+# API Keys
+secrets.properties
+.env
+
+dist/*
+*.js
+!src/tileserver/tile-sw.js
+*.mts
+*.map
+*.mjs
+*.cjs
+# The patterns above are unanchored, so they swallow sources as well as build
+# output — `!src/tileserver/tile-sw.js` above is the same problem, patched once
+# before. The whole test suite was invisible to git because of it.
+!test/**
+dist/*.d.ts
+dist/
+dist/
+
+# 適合テストが吐く自分の出力。突き合わせ用の中間物で、正本は projection-expected.txt。
+test/resources/projection-actual.*.txt
+test/resources/geocell-actual.*.txt
