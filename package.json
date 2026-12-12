@@ -1,0 +1,48 @@
+{
+  "name": "@mapconductor/js-sdk-vue",
+  "version": "0.1.0",
+  "description": "Vue bindings for MapConductor SDK",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./internal": {
+      "types": "./dist/internal.d.ts",
+      "import": "./dist/internal.mjs",
+      "require": "./dist/internal.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts src/internal.ts --format cjs,esm --dts --external vue",
+    "dev": "tsup src/index.ts src/internal.ts --format cjs,esm --external vue --watch",
+    "clean": "rm -rf dist",
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "keywords": [
+    "maps",
+    "typescript",
+    "vue"
+  ],
+  "author": "MapConductor",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@mapconductor/js-sdk-core": "^0.5.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.47"
+  }
+}
