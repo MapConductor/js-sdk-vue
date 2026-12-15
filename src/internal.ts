@@ -14,6 +14,7 @@ export { rawState, rawStates } from './rawState';
 export { useCameraRestriction } from './composables/useCameraRestriction';
 export type { CameraRestrictionProps } from './composables/useCameraRestriction';
 export { useMapUISettings } from './composables/useMapUISettings';
+export { useObservedMapViewState } from './composables/useObservedMapViewState';
 export { usePolylineTilingOptions, useCircleTilingOptions } from './composables/useTilingOptions';
 export { useMarkerRenderingSupport } from './composables/useMarkerRenderingSupport';
 export { useMapViewStyle } from './composables/useMapViewStyle';
