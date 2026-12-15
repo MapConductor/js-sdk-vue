@@ -45,3 +45,27 @@ test('useCollectAndRenderOverlays はコントローラが来てから購読し�
     assert.ok(calls.length > 0, 'コントローラへ転送された');
     unmount();
 });
+
+test('useObservedMapViewState: a computed that reads the camera follows what the map reports, and only then', () => {
+    const state = internal.useObservedMapViewState(new core.MapViewState({
+        cameraPosition: core.createMapCameraPosition({ position: { latitude: 35.68, longitude: 139.77 }, zoom: 12 }),
+    }));
+    const requested = [];
+    state.setController({
+        moveCamera: (camera) => { requested.push(camera); return Promise.resolve(true); },
+        animateCamera: () => Promise.resolve(true),
+        fitBounds: () => Promise.resolve(true),
+    });
+    const zoom = vue.computed(() => state.cameraPosition.zoom);
+    assert.equal(zoom.value, 12);
+
+    state.moveCameraTo(core.createMapCameraPosition({ position: { latitude: 34.7, longitude: 135.5 }, zoom: 9 }), 0);
+    assert.equal(zoom.value, 12, 'not before the map reports');
+    state.updateCameraPosition(requested.at(-1));
+    assert.equal(zoom.value, 9);
+
+    const rotate = vue.computed(() => state.uiSettings.rotateGesturesEnabled);
+    const before = rotate.value;
+    state.uiSettings = { ...state.uiSettings, rotateGesturesEnabled: !before };
+    assert.equal(rotate.value, !before);
+});
