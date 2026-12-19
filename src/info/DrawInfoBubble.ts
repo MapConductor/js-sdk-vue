@@ -1,7 +1,7 @@
 import { defineComponent, h } from 'vue';
 import type { SdkComponent, DefaultSlot, DrawInfoBubbleProps } from '../ComponentProps';
-import { ensureInfoBubbleStyles, infoBubblePropsRule } from './infoBubbleStyles';
 
+import { ensureInfoBubbleStyles, infoBubblePropsRule } from '@mapconductor/js-sdk-core';
 /**
  * The bubble itself: one div, its tail drawn by `::before` and `::after`.
  * Same markup and stylesheet as js-sdk-react's `DrawInfoBubble`.

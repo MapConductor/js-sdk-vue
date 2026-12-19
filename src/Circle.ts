@@ -1,7 +1,6 @@
 import { defineComponent, h, onScopeDispose, watch, type PropType } from 'vue';
 import type { SdkComponent, CircleProps, CirclesProps } from './ComponentProps';
 import { useMapViewScope } from './MapViewScope';
-import { OwnedOverlays } from './OwnedOverlays';
 import { useAddProgress } from './AddProgress';
 import { useOverlayTileActivity } from './OverlayTileActivity';
 import { registerState } from './registerState';
@@ -13,6 +12,8 @@ import {
   type OnCircleEventHandler,
   type GeoPoint,
   type Serializable,
+  OwnedOverlays,
+  syncCircleState,
 } from '@mapconductor/js-sdk-core';
 
 /** Registers a single circle. Mirrors `CircleCompose.kt#Circle(state)`. */
@@ -64,20 +65,6 @@ export const Circles = defineComponent({
         return () => null;
     },
 }) as unknown as SdkComponent<CirclesProps>;
-
-function syncCircleState(target: CircleState, source: CircleState): void {
-    if (target.center !== source.center) target.center = source.center;
-    if (target.radiusMeters !== source.radiusMeters) target.radiusMeters = source.radiusMeters;
-    if (target.strokeColor !== source.strokeColor) target.strokeColor = source.strokeColor;
-    if (target.strokeWidth !== source.strokeWidth) target.strokeWidth = source.strokeWidth;
-    if (target.fillColor !== source.fillColor) target.fillColor = source.fillColor;
-    if (target.geodesic !== source.geodesic) target.geodesic = source.geodesic;
-    if (target.clickable !== source.clickable) target.clickable = source.clickable;
-    if (target.zIndex !== source.zIndex) target.zIndex = source.zIndex;
-    if (target.extra !== source.extra) target.extra = source.extra;
-    if (target.onClick !== source.onClick) target.onClick = source.onClick;
-    if (target.onAdded !== source.onAdded) target.onAdded = source.onAdded;
-}
 
 const circlePositionProps = {
     center: { type: Object as PropType<GeoPoint>, required: true as const },

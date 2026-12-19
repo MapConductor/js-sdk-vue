@@ -1,57 +1,12 @@
 import { inject, provide, type InjectionKey } from 'vue';
-import {
-  OverlayCollector,
-  type MarkerState,
-  MarkerOverlay,
-  type CircleState,
-  circleMutations,
-  CircleOverlay,
-  type PolylineState,
-  polylineMutations,
-  PolylineOverlay,
-  type PolygonState,
-  polygonMutations,
-  PolygonOverlay,
-  type GroundImageState,
-  GroundImageOverlay,
-  type RasterLayerState,
-  RasterLayerOverlay,
-  type MapOverlayInterface,
-  MapOverlayRegistry,
-} from '@mapconductor/js-sdk-core';
+import { MapViewScope as CoreMapViewScope } from '@mapconductor/js-sdk-core';
 import type { InfoBubbleEntry } from './info/InfoBubbleEntry';
-import { MarkerAnimationStore } from './marker/MarkerAnimationStore';
 
 /**
- * 1 つのマップに載るオーバーレイのコレクタ一式。
- *
- * js-sdk-react の `MapViewScope` とクラス部分は同一（VUE_PORT.md「当面の重複」）。
+ * 1 つのマップに載るオーバーレイのコレクタ一式。js-sdk-core の `MapViewScope`
+ * （Android の core の `MapViewScope`）に、Vue の吹き出しの型を与えたもの。
  */
-export class MapViewScope {
-  readonly markerCollector = new OverlayCollector<MarkerState>();
-  readonly markerAnimationStore = new MarkerAnimationStore();
-  readonly circleCollector = new OverlayCollector<CircleState>(circleMutations);
-  readonly polylineCollector = new OverlayCollector<PolylineState>(polylineMutations);
-  readonly polygonCollector = new OverlayCollector<PolygonState>(polygonMutations);
-  readonly groundImageCollector = new OverlayCollector<GroundImageState>();
-  readonly rasterLayerCollector = new OverlayCollector<RasterLayerState>();
-  readonly bubbleCollector = new OverlayCollector<InfoBubbleEntry>();
-
-  /**
-   * このスコープの全オーバーレイ種別についてブリッジを登録済みの
-   * `MapOverlayRegistry` を作る。Android SDK の `MapViewScope.buildRegistry()` に当たる。
-   */
-  buildRegistry(): MapOverlayRegistry {
-    const registry = new MapOverlayRegistry();
-    registry.register(new MarkerOverlay(this.markerCollector) as MapOverlayInterface<unknown>);
-    registry.register(new CircleOverlay(this.circleCollector) as MapOverlayInterface<unknown>);
-    registry.register(new PolylineOverlay(this.polylineCollector) as MapOverlayInterface<unknown>);
-    registry.register(new PolygonOverlay(this.polygonCollector) as MapOverlayInterface<unknown>);
-    registry.register(new GroundImageOverlay(this.groundImageCollector) as MapOverlayInterface<unknown>);
-    registry.register(new RasterLayerOverlay(this.rasterLayerCollector) as MapOverlayInterface<unknown>);
-    return registry;
-  }
-}
+export class MapViewScope extends CoreMapViewScope<InfoBubbleEntry> {}
 
 const MapViewScopeKey: InjectionKey<MapViewScope> = Symbol('MapConductorMapViewScope');
 

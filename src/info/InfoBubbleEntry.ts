@@ -1,12 +1,9 @@
 import type { VNodeChild } from 'vue';
-import type { GeoPoint, MarkerIcon, Offset } from '@mapconductor/js-sdk-core';
+import type { InfoBubbleEntry as CoreInfoBubbleEntry } from '@mapconductor/js-sdk-core';
 
-export interface InfoBubbleEntry {
-    readonly id: string;
-    readonly positionProvider: () => GeoPoint;
+/** js-sdk-core's `InfoBubbleEntry` with the bubble as a function that returns its target. */
+export interface InfoBubbleEntry extends CoreInfoBubbleEntry {
     readonly markerId?: string | null;
-    readonly icon: MarkerIcon | null;
-    readonly tailOffset: Offset;
     /**
      * The element the bubble goes into. The provider view puts what this
      * returns where the bubble belongs (inside `InfoBubbleOverlay`), and
