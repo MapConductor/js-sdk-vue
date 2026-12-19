@@ -6,13 +6,12 @@ import {
     type OnRectangleEventHandler,
     type RectangleState,
     type Serializable,
+    polygonOf,
 } from '@mapconductor/js-sdk-core';
 import { useMapViewScope } from './MapViewScope';
 import { Polygon } from './Polygon';
 import { usePolygonCollection } from './PolygonCollection';
 import { rawState } from './rawState';
-
-const rectanglePolygon = (state: RectangleState) => state.polygon;
 
 const rectangleBoundsProps = {
     bounds: { type: Object as PropType<GeoRectBounds>, required: true as const },
@@ -101,7 +100,7 @@ export const Rectangles = defineComponent({
     },
     setup(props) {
         const { polygonCollector } = useMapViewScope();
-        usePolygonCollection(polygonCollector, () => props.states, rectanglePolygon, () => ({
+        usePolygonCollection(polygonCollector, () => props.states, polygonOf, () => ({
             onAddStart: props.onAddStart,
             onAddProgress: props.onAddProgress,
             onAddEnd: props.onAddEnd,

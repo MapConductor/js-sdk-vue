@@ -1,6 +1,6 @@
 import { defineComponent, h, onBeforeUnmount, onMounted, ref, shallowRef, type PropType, type StyleValue } from 'vue';
 import type { SdkComponent, DefaultSlot, InfoBubbleOverlayProps } from '../ComponentProps';
-import { ScreenProjectionRequirement, type Offset } from '@mapconductor/js-sdk-core';
+import { ScreenProjectionRequirement, type Offset, infoBubbleOffset } from '@mapconductor/js-sdk-core';
 import { useMapServiceRegistry } from '../map/MapServiceRegistryContext';
 
 /**
@@ -47,14 +47,14 @@ export const InfoBubbleOverlay = defineComponent({
 
             const { positionOffset, iconSize, iconOffset, infoAnchorOffset, tailOffset } = props;
             const { width, height } = size.value;
-            const x = positionOffset.x
-                + (-tailOffset.x * width)
-                + ((0.5 - iconOffset.x) * iconSize.width)
-                + ((infoAnchorOffset.x - 0.5) * iconSize.width);
-            const y = positionOffset.y
-                + (-tailOffset.y * height)
-                + ((0.5 - iconOffset.y) * iconSize.height)
-                + ((infoAnchorOffset.y - 0.5) * iconSize.height);
+            const { x, y } = infoBubbleOffset({
+                position: positionOffset,
+                iconSize,
+                iconAnchor: iconOffset,
+                infoAnchor: infoAnchorOffset,
+                tailOffset,
+                bubbleSize: { width, height },
+            });
 
             // 大きさを測るまでは出さない（測る前は左上がマーカーに付いた位置に一度描かれる）。
             const measured = width > 0 || height > 0;

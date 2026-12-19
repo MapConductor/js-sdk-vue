@@ -1,11 +1,10 @@
 import { computed, defineComponent, h, onScopeDispose, shallowRef, type PropType } from 'vue';
 import type { SdkComponent, MapAttributionOverlayProps } from './ComponentProps';
 import {
-  resolveAttributionRules,
-  resolveRasterAttributions,
   type AttributionRule,
   type MapCameraPosition,
   type RasterLayerState,
+  resolveMapAttributions,
 } from '@mapconductor/js-sdk-core';
 import type { MapViewScope } from './MapViewScope';
 
@@ -27,16 +26,8 @@ export const MapAttributionOverlay = defineComponent({
       states.value = Array.from(map.values());
     }));
 
-    const attributions = computed(() => {
-      const resolved = [
-        ...resolveAttributionRules(props.designAttributionRules, props.camera),
-        ...resolveRasterAttributions(
-          states.value.filter((state) => state.visible).map((state) => state.source),
-          props.camera,
-        ),
-      ];
-      return Array.from(new Set(resolved));
-    });
+    const attributions = computed(() =>
+      resolveMapAttributions(props.designAttributionRules, states.value, props.camera));
 
     return () => {
       if (attributions.value.length === 0) return null;

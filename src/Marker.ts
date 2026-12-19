@@ -2,7 +2,6 @@ import { defineComponent, h, onScopeDispose, watch, type PropType } from 'vue';
 import type { SdkComponent, MarkerProps, MarkersProps } from './ComponentProps';
 import { useMapViewScope } from './MapViewScope';
 import { useAddProgress } from './AddProgress';
-import { OwnedOverlays } from './OwnedOverlays';
 import { registerState } from './registerState';
 import { bindProps } from './bindProps';
 import { rawState, rawStates } from './rawState';
@@ -14,6 +13,8 @@ import {
   type MarkerIcon,
   type OnMarkerEventHandler,
   type GeoPoint,
+  OwnedOverlays,
+  syncMarkerState,
 } from '@mapconductor/js-sdk-core';
 
 /** Registers a single marker. Mirrors `MarkerCompose.kt#Marker(state)`. */
@@ -68,23 +69,6 @@ export const Markers = defineComponent({
         return () => null;
     },
 }) as unknown as SdkComponent<MarkersProps>;
-
-function syncMarkerState(target: MarkerState, source: MarkerState): void {
-    if (!target.position.equals(source.position)) target.position = source.position;
-    if (target.extra !== source.extra) target.extra = source.extra;
-    if (target.icon !== source.icon) target.icon = source.icon;
-    if (target.animation !== source.animation) target.animation = source.animation;
-    if (target.clickable !== source.clickable) target.clickable = source.clickable;
-    if (target.draggable !== source.draggable) target.draggable = source.draggable;
-    if (target.zIndex !== source.zIndex) target.zIndex = source.zIndex;
-    if (target.onClick !== source.onClick) target.onClick = source.onClick;
-    if (target.onDragStart !== source.onDragStart) target.onDragStart = source.onDragStart;
-    if (target.onDrag !== source.onDrag) target.onDrag = source.onDrag;
-    if (target.onDragEnd !== source.onDragEnd) target.onDragEnd = source.onDragEnd;
-    if (target.onAnimateStart !== source.onAnimateStart) target.onAnimateStart = source.onAnimateStart;
-    if (target.onAnimateEnd !== source.onAnimateEnd) target.onAnimateEnd = source.onAnimateEnd;
-    if (target.onAdded !== source.onAdded) target.onAdded = source.onAdded;
-}
 
 const markerPositionProps = {
     position: { type: Object as PropType<GeoPoint>, required: true as const },

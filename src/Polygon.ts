@@ -5,7 +5,6 @@ import { usePolygonCollection } from './PolygonCollection';
 import { registerState } from './registerState';
 import { bindProps } from './bindProps';
 import { rawState } from './rawState';
-import { boundsRing } from './boundsRing';
 import {
   createPolygonState,
   type PolygonState,
@@ -14,6 +13,7 @@ import {
   type GeoPoint,
   type GeoRectBounds,
   type Serializable,
+  boundsRing,
 } from '@mapconductor/js-sdk-core';
 
 /** Registers a single polygon. Mirrors `PolygonComponent.kt#Polygon(state)`. */

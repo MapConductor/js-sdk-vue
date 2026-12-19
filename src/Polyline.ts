@@ -1,12 +1,10 @@
 import { computed, defineComponent, h, onScopeDispose, watch, type PropType } from 'vue';
 import type { SdkComponent, PolylineProps, PolylinesProps } from './ComponentProps';
 import { useMapViewScope } from './MapViewScope';
-import { OwnedOverlays } from './OwnedOverlays';
 import { useAddProgress } from './AddProgress';
 import { useOverlayTileActivity } from './OverlayTileActivity';
 import { registerState } from './registerState';
 import { rawState, rawStates } from './rawState';
-import { boundsRing } from './boundsRing';
 import {
   createPolylineState,
   type PolylineState,
@@ -14,6 +12,9 @@ import {
   type GeoPoint,
   type GeoRectBounds,
   type Serializable,
+  OwnedOverlays,
+  syncPolylineState,
+  boundsRing,
 } from '@mapconductor/js-sdk-core';
 
 /** Registers a single polyline. Mirrors `PolylineComponent.kt#Polyline(state)`. */
@@ -61,18 +62,6 @@ export const Polylines = defineComponent({
         return () => null;
     },
 }) as unknown as SdkComponent<PolylinesProps>;
-
-function syncPolylineState(target: PolylineState, source: PolylineState): void {
-    if (target.points !== source.points) target.points = source.points;
-    if (target.strokeColor !== source.strokeColor) target.strokeColor = source.strokeColor;
-    if (target.strokeWidth !== source.strokeWidth) target.strokeWidth = source.strokeWidth;
-    if (target.geodesic !== source.geodesic) target.geodesic = source.geodesic;
-    if (target.clickable !== source.clickable) target.clickable = source.clickable;
-    if (target.zIndex !== source.zIndex) target.zIndex = source.zIndex;
-    if (target.extra !== source.extra) target.extra = source.extra;
-    if (target.onClick !== source.onClick) target.onClick = source.onClick;
-    if (target.onAdded !== source.onAdded) target.onAdded = source.onAdded;
-}
 
 const polylineCommonProps = {
     id: String as PropType<string | null>,

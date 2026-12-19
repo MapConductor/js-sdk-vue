@@ -6,9 +6,9 @@
  */
 export { useMapViewScope } from './MapViewScope';
 export { useCollectAndRenderOverlays } from './CollectAndRenderOverlays';
-export { useAddProgress, AddProgressTracker } from './AddProgress';
+export { useAddProgress } from './AddProgress';
+export { AddProgressTracker, OwnedOverlays } from '@mapconductor/js-sdk-core';
 export { useOverlayTileActivity } from './OverlayTileActivity';
-export { OwnedOverlays } from './OwnedOverlays';
 export { usePolygonCollection } from './PolygonCollection';
 export { rawState, rawStates } from './rawState';
 export { useCameraRestriction } from './composables/useCameraRestriction';
