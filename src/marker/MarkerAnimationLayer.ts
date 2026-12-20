@@ -23,7 +23,8 @@ const AnimatedMarkerImage = defineComponent({
     const img = ref<HTMLImageElement | null>(null);
     let cancelled = false;
 
-    // The entry is stable for one animation run (the parent keys by its id).
+    // One run per entry: the parent keys this view by id and serial, so a new
+    // animation of the marker mounts a new view.
     onMounted(() => {
       const entry = props.entry;
       const startTime = performance.now();
@@ -77,6 +78,14 @@ const AnimatedMarkerImage = defineComponent({
 });
 
 /**
+ * Which run of its marker's animations [entry] is: js-sdk-core's store gives
+ * each start a larger `serial` (a core without it gives none, and the view is
+ * keyed by id alone, as before). Same as js-sdk-react.
+ */
+const runOf = (entry: MarkerAnimationOverlayEntry): number =>
+  (entry as MarkerAnimationOverlayEntry & { serial?: number }).serial ?? 0;
+
+/**
  * Screen-space marker-animation overlay: a sibling layer between the native
  * map view and InfoBubbles. Renders nothing while no animation is in flight.
  * Same as js-sdk-react's `MarkerAnimationLayer`.
@@ -97,7 +106,11 @@ export const MarkerAnimationLayer = defineComponent({
         'div',
         { style: { position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' } },
         props.entries.map((entry) =>
-          h(AnimatedMarkerImage, { key: entry.id, entry, resolveScreenOffset: props.resolveScreenOffset }),
+          h(AnimatedMarkerImage, {
+            key: `${entry.id}:${runOf(entry)}`,
+            entry,
+            resolveScreenOffset: props.resolveScreenOffset,
+          }),
         ),
       );
     };
