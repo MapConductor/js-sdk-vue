@@ -20,3 +20,4 @@ export { useMarkerRenderingSupport } from './composables/useMarkerRenderingSuppo
 export { useMapViewStyle } from './composables/useMapViewStyle';
 export { useVectorStyleMutationSupport } from './composables/useVectorStyleMutationSupport';
 export type { StylePatchableGlMap } from './composables/useVectorStyleMutationSupport';
+export { stackInfoBubbles } from './info/InfoBubbleStacking';
